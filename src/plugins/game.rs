@@ -42,20 +42,14 @@ fn setup_game(mut commands: Commands) {
     // TODO: Spawn game entities here.
 }
 
-fn handle_input(
-    keyboard: Res<ButtonInput<KeyCode>>,
-    mut next_state: ResMut<NextState<GameState>>,
-) {
+fn handle_input(keyboard: Res<ButtonInput<KeyCode>>, mut next_state: ResMut<NextState<GameState>>) {
     // Return to menu on Backspace.
     if keyboard.just_pressed(KeyCode::Backspace) {
         next_state.set(GameState::Menu);
     }
 }
 
-fn handle_pause(
-    keyboard: Res<ButtonInput<KeyCode>>,
-    mut next_state: ResMut<NextState<GameState>>,
-) {
+fn handle_pause(keyboard: Res<ButtonInput<KeyCode>>, mut next_state: ResMut<NextState<GameState>>) {
     if keyboard.just_pressed(KeyCode::Escape) {
         next_state.set(GameState::Paused);
     }
