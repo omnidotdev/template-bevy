@@ -81,8 +81,11 @@ fn spawn_button(parent: &mut ChildBuilder, label: &str, button: MenuButton) {
         ));
 }
 
+/// Buttons whose interaction state changed this frame
+type ChangedButton = (Changed<Interaction>, With<Button>);
+
 fn menu_action(
-    interaction_query: Query<(&Interaction, &MenuButton), (Changed<Interaction>, With<Button>)>,
+    interaction_query: Query<(&Interaction, &MenuButton), ChangedButton>,
     mut next_state: ResMut<NextState<GameState>>,
     mut exit: EventWriter<AppExit>,
 ) {
